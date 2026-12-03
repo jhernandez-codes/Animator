@@ -59,15 +59,30 @@ fn fresh() -> Library {
 }
 
 // A stored selection that is no longer in the list opens the first drawing.
+// Built-in drawings that this browser has never saved are added, so a new
+// example shows up without replacing drawings the user already has.
 fn normalize(library: Library) -> Library {
-  case library.drawings {
+  let drawings = with_examples(library.drawings)
+  case drawings {
     [] -> fresh()
     [#(name, _), ..] ->
-      case list.key_find(library.drawings, library.selected) {
-        Ok(_) -> library
-        Error(_) -> Library(selected: name, drawings: library.drawings)
+      case list.key_find(drawings, library.selected) {
+        Ok(_) -> Library(selected: library.selected, drawings:)
+        Error(_) -> Library(selected: name, drawings:)
       }
   }
+}
+
+fn with_examples(
+  drawings: List(#(String, String)),
+) -> List(#(String, String)) {
+  list.fold(examples.all, drawings, fn(acc, example) {
+    let #(name, _) = example
+    case list.key_find(acc, name) {
+      Ok(_) -> acc
+      Error(_) -> list.append(acc, [example])
+    }
+  })
 }
 
 fn encode_library(library: Library) -> json.Json {

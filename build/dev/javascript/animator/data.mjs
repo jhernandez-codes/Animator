@@ -45,17 +45,33 @@ function fresh() {
   }
 }
 
+function with_examples(drawings) {
+  return $list.fold(
+    $examples.all,
+    drawings,
+    (acc, example) => {
+      let name = example[0];
+      let $ = $list.key_find(acc, name);
+      if ($ instanceof Ok) {
+        return acc;
+      } else {
+        return $list.append(acc, listPrepend(example, $List$Empty$const));
+      }
+    },
+  );
+}
+
 function normalize(library) {
-  let $ = library.drawings;
-  if ($ instanceof $Empty) {
+  let drawings = with_examples(library.drawings);
+  if (drawings instanceof $Empty) {
     return fresh();
   } else {
-    let name = $.head[0];
-    let $1 = $list.key_find(library.drawings, library.selected);
-    if ($1 instanceof Ok) {
-      return library;
+    let name = drawings.head[0];
+    let $ = $list.key_find(drawings, library.selected);
+    if ($ instanceof Ok) {
+      return new Library(library.selected, drawings);
     } else {
-      return new Library(name, library.drawings);
+      return new Library(name, drawings);
     }
   }
 }

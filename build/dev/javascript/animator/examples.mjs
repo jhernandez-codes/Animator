@@ -21,7 +21,13 @@ export const all = /* @__PURE__ */ listPrepend(
           "tree",
           "fn draw(shape_slider: Int) -> List(Path) {\n  let depth = 4 + shape_slider / 20\n  branch(Point(0, 420), Point(0, -220), 0, depth)\n}\n\nfn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {\n  case level == depth {\n    True -> []\n    False -> {\n      let q = Point(p.x + d.x, p.y + d.y)\n      let left = Point({ d.x - d.y } / 2, { d.y + d.x } / 2)\n      let right = Point({ d.x + d.y } / 2, { d.y - d.x } / 2)\n      [\n        Path(Line(p, q), level * 4, level * 4 + 4, depth - level),\n        ..list.append(\n          branch(q, left, level + 1, depth),\n          branch(q, right, level + 1, depth),\n        )\n      ]\n    }\n  }\n}\n",
         ],
-        $List$Empty$const,
+        listPrepend(
+          [
+            "mesh",
+            "fn draw(shape_slider: Int) -> List(Path) {\n  let n = 5 + shape_slider / 10\n  list.append(verticals(0, n), horizontals(0, n))\n}\n\nfn verticals(i: Int, n: Int) -> List(Path) {\n  case i > n {\n    True -> []\n    False -> {\n      let x = -500 + 1000 * i / n\n      let t = i * 2\n      [\n        Path(Line(Point(x, -500), Point(x, 500)), t, t + 6, 3),\n        ..verticals(i + 1, n)\n      ]\n    }\n  }\n}\n\nfn horizontals(i: Int, n: Int) -> List(Path) {\n  case i > n {\n    True -> []\n    False -> {\n      let y = -500 + 1000 * i / n\n      let t = { n + 1 + i } * 2\n      [\n        Path(Line(Point(-500, y), Point(500, y)), t, t + 6, 3),\n        ..horizontals(i + 1, n)\n      ]\n    }\n  }\n}\n",
+          ],
+          $List$Empty$const,
+        ),
       ),
     ),
   ),

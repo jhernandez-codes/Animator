@@ -93,4 +93,40 @@ fn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {
 }
 ",
   ),
+  #(
+    "mesh",
+    "fn draw(shape_slider: Int) -> List(Path) {
+  let n = 5 + shape_slider / 10
+  list.append(verticals(0, n), horizontals(0, n))
+}
+
+fn verticals(i: Int, n: Int) -> List(Path) {
+  case i > n {
+    True -> []
+    False -> {
+      let x = -500 + 1000 * i / n
+      let t = i * 2
+      [
+        Path(Line(Point(x, -500), Point(x, 500)), t, t + 6, 3),
+        ..verticals(i + 1, n)
+      ]
+    }
+  }
+}
+
+fn horizontals(i: Int, n: Int) -> List(Path) {
+  case i > n {
+    True -> []
+    False -> {
+      let y = -500 + 1000 * i / n
+      let t = { n + 1 + i } * 2
+      [
+        Path(Line(Point(-500, y), Point(500, y)), t, t + 6, 3),
+        ..horizontals(i + 1, n)
+      ]
+    }
+  }
+}
+",
+  ),
 ]
