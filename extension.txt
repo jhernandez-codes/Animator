@@ -1,0 +1,11 @@
+Describe your extension(s) here before implementing them.
+My extension is a ball game where the user can direct a ball into a basket as it falls 
+to gain a point. The user gets 10 lives to start, and a 5 second timer each time the ball
+is respawned for another drop to aim the ball into the basket.
+if the ball falls out of bounds, the user loses a life.
+To win, the user must score 3 points given that the difficulty must be pretty hard, since
+trying to control a falling ball with given example drawings, combined with the randomness of the
+basket's location could have so many outcomes. 
+The game has some screens with text at the beginning
+to start the game, one when the user fails, and another when the user wins. 
+The user may chooose to end the game at any point, resetting their score and lives.

@@ -1,0 +1,6 @@
+.provenance/
+.server_logs/
+*.zip
+build/packages/
+build/dev/erlang/
+build/*.lock
